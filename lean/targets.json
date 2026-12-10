@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-121738-E1DA-OEISA397346SquareWeightModEight",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $(a(m))_{m\\ge 0}$ be the integer sequence OEIS A397346 whose ordinary generating function satisfies\n\n$$A(x)=\\sum_{m\\ge 0}a(m)x^m=\\exp\\!\\left(x+\\sum_{m\\ge 2}\\frac{2m^2-1}{2m^2}a(m)x^m\\right).$$\n\nPaul D. Hanna conjectured that the residues of $a(n)$ modulo $8$ repeat as $4,2,0,2$ starting at $n=2$. Equivalently, for every integer $n\\ge 2$,\n\n$$a(n)\\equiv\\begin{cases}4 & \\text{if }n\\bmod 4=2,\\\\ 0 & \\text{if }n\\bmod 4=0,\\\\ 2 & \\text{if }n\\bmod 4\\in\\{1,3\\}\\end{cases}\\pmod{8}.$$",
+          "title": "Hanna’s modulo-8 conjecture for OEIS A397346",
+          "value": "The conjecture determines the residue of every coefficient from degree two onward using only the index modulo four."
+        },
+        "zh": {
+          "statement": "设 $(a(m))_{m\\ge 0}$ 为 OEIS A397346 的整数数列，其普通生成函数满足\n\n$$A(x)=\\sum_{m\\ge 0}a(m)x^m=\\exp\\!\\left(x+\\sum_{m\\ge 2}\\frac{2m^2-1}{2m^2}a(m)x^m\\right).$$\n\nPaul D. Hanna 猜想，从 $n=2$ 起，$a(n)$ 除以 $8$ 的余数按 $4,2,0,2$ 循环。等价地，对每个整数 $n\\ge 2$，都有\n\n$$a(n)\\equiv\\begin{cases}4 & n\\bmod 4=2,\\\\ 0 & n\\bmod 4=0,\\\\ 2 & n\\bmod 4\\in\\{1,3\\}\\end{cases}\\pmod{8}.$$",
+          "title": "Hanna 的 OEIS A397346 模 8 余数猜想",
+          "value": "猜想断言，从二次项起，生成函数系数模 8 的余数完全由下标模 4 的余数决定。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A397346, first COMMENTS item (first %C line). The defining equation is in NAME (%N) and the offset is given in OFFSET (%O).",
+        "path": "README.md",
+        "prior_credit": "Hanna posed the conjecture in OEIS A397346. The first COMMENTS item credits Dev D. Goyal with a proof in 2026 and LINKS gives his preprint. The fixed TrureTuring declaration residues_q2 proves the full cycle, and source_iff with parameter 2 identifies its integer coefficients with the defining formal exponential.",
+        "revision": "d7ea923f16f4aeda0dada1ac0718cd07611ef70b",
+        "sha256": "cf225b1ee262711ce061d3193759c1408f3649ea6ae64b407ddb3318799a5104"
+      },
+      "state": "preparing",
+      "target_digest": "092627bde3d9659a235d1051faa7f458655579b427886a8f6a5666071cfc1866"
+    }
+  }
 }
