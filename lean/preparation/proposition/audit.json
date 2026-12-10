@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The OFFSET field starts the sequence at degree zero, and the displayed ordinary generating function includes the coefficients of degrees zero and one.",
+      "clause": "integer-ordinary-series",
+      "conclusion": "The coefficient tested by the conjecture is the same a n used in the ordinary generating function and in the final integer remainder.",
+      "definitions": "PowerSeries.mk sends each coefficient directly, after rational casting, to the corresponding degree of the ordinary generating function.",
+      "dependencies": "PowerSeries.mk and the canonical integer-to-rational cast are the Mathlib operations used to package these coefficients.",
+      "hypotheses": "Integer values are built into the type of a, and the subsequent formal identity selects the coefficient sequence described in NAME.",
+      "nonvacuity": "The pinned source equivalence supplies the canonical integer solution a 2 and identifies every rational solution with it coefficient by coefficient.",
+      "quantifiers": "Lean quantifies over all functions from the natural numbers to the integers. The source singles out the unique solution of the displayed identity.",
+      "scope_and_credit": "This clause formalizes the sequence in Paul D. Hanna’s A397346 NAME, specialized to the exact parameter shown in that entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The exponent has coefficient 0 in degree zero and coefficient 1 in degree one. In degree two its multiplier is 7/8.",
+      "clause": "exponent-and-weight",
+      "conclusion": "The defined series is exactly x plus the sum of the weighted terms a(m)x^m from m = 2, so it can be used as the formal exponent in the source identity.",
+      "definitions": "The weight is (2m²−1)/(2m²). Lean multiplies the rational cast of a m by the numerator before dividing by the same rational denominator.",
+      "dependencies": "The frozen definition is explicit in Mathlib PowerSeries.mk over ℚ. The pinned upstream exponent at q = 2 has the same branches and coefficient arithmetic.",
+      "hypotheses": "For degrees m at least two the denominator 2m² is nonzero. The first two branches prescribe the coefficients of the linear term x.",
+      "nonvacuity": "The degree-zero and degree-one branches specify the exponent for every input sequence, and the higher-degree denominators are nonzero throughout their branch.",
+      "quantifiers": "The coefficient rule defines the exponent at every natural degree. Its rational weight is applied precisely at degrees m at least two.",
+      "scope_and_credit": "The square weight and the linear term come from Hanna’s NAME field. The clause uses the parameter 2 of A397346.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The linear x and the sum beginning in degree two leave the exponent’s constant coefficient zero. The resulting exponential has constant coefficient one.",
+      "clause": "formal-identity",
+      "conclusion": "The formal identity selects the same A(x) as the defining equation in the OEIS NAME and supplies the source hypothesis for the residue claim.",
+      "definitions": "The left side represents A(x) over ℚ. Substitution into PowerSeries.exp composes the formal exponential with the series defined in the exponent clause.",
+      "dependencies": "The frozen target uses Mathlib PowerSeries.exp and subst. The proof bridge uses the pinned source_iff at parameter 2 to identify the coefficients.",
+      "hypotheses": "The exponent has zero constant coefficient, as the frozen assumptions state. The equality is an equality of formal series over the rationals.",
+      "nonvacuity": "The reverse implication of the pinned source_iff at the nonzero parameter 2 witnesses this formal series identity using the rational casts of a 2.",
+      "quantifiers": "For each integer coefficient sequence the full power-series identity is one antecedent, imposed independently of the eventual choice of output index.",
+      "scope_and_credit": "This is the rational formal identity in Paul D. Hanna’s NAME field. Its later Lean coefficient correspondence is credited separately to TrureTuring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index 2 belongs to the conjecture and has predicted remainder 4. The OFFSET 0 for the sequence is independent of this output range.",
+      "clause": "index-range",
+      "conclusion": "The complete remainder claim holds at every index from degree two onward, with each later index governed by the same residue class modulo four.",
+      "definitions": "The first four positions of the conjectured cycle are n = 2, 3, 4, 5, so their respective residues modulo four are 2, 3, 0, 1.",
+      "dependencies": "The admissible indices use Lean’s natural number order. The pinned residues_q2 declaration takes the same index and the identical hypothesis 2 ≤ n.",
+      "hypotheses": "The bound 2 ≤ n is imposed after the hypothesis identifying the coefficient series. The coefficients in degrees zero and one still occur in the series.",
+      "nonvacuity": "The admissible index range contains n = 2 and all later natural numbers, and the canonical coefficient sequence satisfies the identity on the whole domain.",
+      "quantifiers": "The conclusion ranges over every natural n with 2 ≤ n. The frozen prose quantifies over integers n ≥ 2, which are exactly the same admissible indices.",
+      "scope_and_credit": "The range is the explicit n >= 2 of the first COMMENTS item attributed to Paul D. Hanna. Goyal’s later proof notice appears in that same item.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first cycle includes all four classes. All three returned values lie from 0 through 7, so they are the canonical integer representatives modulo 8.",
+      "clause": "integer-residues",
+      "conclusion": "The branches return 4 at class 2, 0 at class 0, and 2 at classes 1 and 3, giving exactly the cycle 4, 2, 0, 2 from n = 2.",
+      "definitions": "The left side is the integer remainder of a n modulo the positive integer 8. The index tests on the right use natural remainders modulo 4.",
+      "dependencies": "For the canonical coefficients the pinned residues_q2 declaration has this exact Int remainder expression. The bridge to those coefficients uses source_iff.",
+      "hypotheses": "The branch conditions partition indices according to n modulo 4. In the final branch, the remainders left after excluding 2 and 0 are 1 and 3.",
+      "nonvacuity": "The antecedent has the canonical integer solution, and each residue class occurs among 2, 3, 4 and 5 in the claimed output range.",
+      "quantifiers": "All admissible indices are covered by the three branches, whose tests on n modulo four represent all four natural remainder classes.",
+      "scope_and_credit": "The target states Hanna’s positive conjecture. Dev D. Goyal is credited in the OEIS proof notice, and the fixed Lean residue statement belongs to TrureTuring.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3d7d0353b08e2ad67e284c1e1a24e08afca8d3621b3aa2500d3c6ba49539c816",
+  "repository": "lean4human/L4H-20261210-121738-E1DA-OEISA397346SquareWeightModEight",
+  "reviewer_operation": "site-review-9DvUnTUrYCQY7Y8rpaQ17w7YcESLsoZcT59zwCy-Wbk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README accounts for the integer ordinary generating function, the exact rational exponent, the defining formal identity, the index bound, and the three integer residue branches. Together these cover the A397346 NAME, OFFSET and first COMMENTS item. The separately posed normalized-coefficient limit in COMMENTS item two has its own coordinate and lies outside this target.",
+  "source_digest": "cf225b1ee262711ce061d3193759c1408f3649ea6ae64b407ddb3318799a5104",
+  "target_id": "proposition"
+}

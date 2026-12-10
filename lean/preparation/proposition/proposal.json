@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $(a(m))_{m\\ge 0}$ be the integer sequence OEIS A397346 whose ordinary generating function satisfies",
+      "id": "integer-ordinary-series",
+      "lean_fragment": "∀ a : ℕ → ℤ,\n    PowerSeries.mk (fun n => (a n : ℚ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$A(x)=\\sum_{m\\ge 0}a(m)x^m=\\exp\\!\\left(x+\\sum_{m\\ge 2}\\frac{2m^2-1}{2m^2}a(m)x^m\\right).$$",
+      "id": "exponent-and-weight",
+      "lean_fragment": "noncomputable def a397346Exponent (a : ℕ → ℤ) : PowerSeries ℚ :=\n  PowerSeries.mk fun n =>\n    if n = 0 then 0\n    else if n = 1 then 1\n    else\n      (((2 : ℤ) : ℚ) * (n : ℚ) ^ 2 - 1) * (a n : ℚ) /\n        (((2 : ℤ) : ℚ) * (n : ℚ) ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The identity is in $\\mathbb Q[[x]]$. The series inside the formal exponential has zero term in degree zero.",
+      "id": "formal-identity",
+      "lean_fragment": "PowerSeries.mk (fun n => (a n : ℚ)) =\n      (PowerSeries.exp ℚ).subst (a397346Exponent a) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Paul D. Hanna conjectured that the residues of $a(n)$ modulo $8$ repeat as $4,2,0,2$ starting at $n=2$. Equivalently, for every integer $n\\ge 2$,",
+      "id": "index-range",
+      "lean_fragment": "∀ n : ℕ, 2 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$a(n)\\equiv\\begin{cases}4 & \\text{if }n\\bmod 4=2,\\\\ 0 & \\text{if }n\\bmod 4=0,\\\\ 2 & \\text{if }n\\bmod 4\\in\\{1,3\\}\\end{cases}\\pmod{8}.$$",
+      "id": "integer-residues",
+      "lean_fragment": "a n % 8 = if n % 4 = 2 then 4 else if n % 4 = 0 then 0 else 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d7ea923f16f4aeda0dada1ac0718cd07611ef70b",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the complete residue cycle for integer coefficient sequences satisfying the rational formal exponential identity, with the exact index bound in Hanna’s comment.",
+      "credit": "Paul D. Hanna is credited for the OEIS conjecture. The entry credits Dev D. Goyal’s 2026 preprint with a proof. The separate Lean formalization is cited to TrureTuring.",
+      "motivation": "The conjecture gives every coefficient residue from degree two onward using just the index modulo four, even though the ordinary generating function is self-referential.",
+      "statement": "Let $(a(m))_{m\\ge 0}$ be the integer sequence OEIS A397346 whose ordinary generating function satisfies\n\n$$A(x)=\\sum_{m\\ge 0}a(m)x^m=\\exp\\!\\left(x+\\sum_{m\\ge 2}\\frac{2m^2-1}{2m^2}a(m)x^m\\right).$$\n\nPaul D. Hanna conjectured that the residues of $a(n)$ modulo $8$ repeat as $4,2,0,2$ starting at $n=2$. Equivalently, for every integer $n\\ge 2$,\n\n$$a(n)\\equiv\\begin{cases}4 & \\text{if }n\\bmod 4=2,\\\\ 0 & \\text{if }n\\bmod 4=0,\\\\ 2 & \\text{if }n\\bmod 4\\in\\{1,3\\}\\end{cases}\\pmod{8}.$$",
+      "title": "Hanna’s modulo-8 conjecture for OEIS A397346"
+    },
+    "zh": {
+      "contribution": "Lean 目标把定义等式写为有理数形式幂级数的指数复合，并陈述满足该等式的整数数列从下标二起的完整余数周期。",
+      "credit": "猜想出处为 Paul D. Hanna 的 OEIS A397346。条目附记将书面证明归于 Dev D. Goyal 的 2026 年预印本，独立的 Lean 形式化引用 TrureTuring。",
+      "motivation": "普通生成函数由自身系数隐式定义，而猜想断言从二次项起，系数模 8 的余数只由下标模 4 决定。",
+      "statement": "设 $(a(m))_{m\\ge 0}$ 为 OEIS A397346 的整数数列，其普通生成函数满足\n\n$$A(x)=\\sum_{m\\ge 0}a(m)x^m=\\exp\\!\\left(x+\\sum_{m\\ge 2}\\frac{2m^2-1}{2m^2}a(m)x^m\\right).$$\n\nPaul D. Hanna 猜想，从 $n=2$ 起，$a(n)$ 除以 $8$ 的余数按 $4,2,0,2$ 循环。等价地，对每个整数 $n\\ge 2$，都有\n\n$$a(n)\\equiv\\begin{cases}4 & n\\bmod 4=2,\\\\ 0 & n\\bmod 4=0,\\\\ 2 & n\\bmod 4\\in\\{1,3\\}\\end{cases}\\pmod{8}.$$",
+      "title": "Hanna 的 OEIS A397346 模 8 余数猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-121738-E1DA-OEISA397346SquareWeightModEight",
+  "review_scope": {
+    "boundary_cases": "The series begins in degree zero. The exponent has degree-zero coefficient 0 and degree-one coefficient 1. The congruence starts at n = 2, where the remainder is 4.",
+    "correspondence": {
+      "conclusion": "The integer remainder modulo 8 is 4 when n modulo 4 is 2, 0 when it is 0, and 2 when it is 1 or 3. The cases begin 4, 2, 0, 2 at n = 2.",
+      "correspondence": "The fixed source_iff equivalence at parameter 2 identifies each coefficient with the canonical integer sequence, so Lean’s implication for every solution states the same positive conjecture as Hanna’s comment.",
+      "definitions": "Lean uses PowerSeries.mk for the ordinary coefficients and a397346Exponent for the formal exponent with coefficients 0, 1, and the prescribed rational square weight from degree two onward.",
+      "hypotheses": "The coefficients have type ℕ → ℤ, and their rational casts satisfy equality with the formal exponential composed with a397346Exponent. The output index is a natural number at least two.",
+      "reviewer": "site-review-9DvUnTUrYCQY7Y8rpaQ17w7YcESLsoZcT59zwCy-Wbk",
+      "scope": "The scope is the first COMMENTS item of A397346. The second item proposes a separate limit for the normalized coefficients and is tracked under its own source coordinate.",
+      "source_statement": "OEIS A397346 NAME defines the ordinary generating function. The first COMMENTS item states the repeating residues 4, 2, 0, 2 modulo 8 for all n at least 2."
+    },
+    "dependencies": "The frozen target imports Mathlib and defines its exponent directly. The prospective proof uses the separate TrureTuring exponent, source_iff at parameter 2, and residues_q2 at the pinned revision.",
+    "domains": "Indices are natural numbers, sequence values and remainders are integers, and the powers, rational weights and exponential substitution are interpreted in the ring of formal power series over ℚ.",
+    "nonvacuity": "For parameter 2 the reverse direction of the pinned source_iff gives the defining formal identity for the rational cast of the integer sequence a 2. The sequence is therefore a witness for the antecedent.",
+    "preparer": "site-publication-d7ea923f16f4aeda0dada1ac0718cd07611ef70b",
+    "reviewer": "site-review-9DvUnTUrYCQY7Y8rpaQ17w7YcESLsoZcT59zwCy-Wbk",
+    "source_sha256": "cf225b1ee262711ce061d3193759c1408f3649ea6ae64b407ddb3318799a5104",
+    "target_digest": "092627bde3d9659a235d1051faa7f458655579b427886a8f6a5666071cfc1866"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A397346, first COMMENTS item (first %C line). The defining equation is in NAME (%N) and the offset is given in OFFSET (%O).",
+    "path": "README.md",
+    "prior_credit": "Hanna posed the conjecture in OEIS A397346. The first COMMENTS item credits Dev D. Goyal with a proof in 2026 and LINKS gives his preprint. The fixed TrureTuring declaration residues_q2 proves the full cycle, and source_iff with parameter 2 identifies its integer coefficients with the defining formal exponential.",
+    "revision": "d7ea923f16f4aeda0dada1ac0718cd07611ef70b",
+    "sha256": "cf225b1ee262711ce061d3193759c1408f3649ea6ae64b407ddb3318799a5104"
+  },
+  "source_digest": "cf225b1ee262711ce061d3193759c1408f3649ea6ae64b407ddb3318799a5104",
+  "sources": {
+    "README.md": {
+      "sha256": "cf225b1ee262711ce061d3193759c1408f3649ea6ae64b407ddb3318799a5104"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nnoncomputable def a397346Exponent (a : ℕ → ℤ) : PowerSeries ℚ :=\n  PowerSeries.mk fun n =>\n    if n = 0 then 0\n    else if n = 1 then 1\n    else\n      (((2 : ℤ) : ℚ) * (n : ℚ) ^ 2 - 1) * (a n : ℚ) /\n        (((2 : ℤ) : ℚ) * (n : ℚ) ^ 2)\n\ndef wishpool_target_prop : Prop :=\n  ∀ a : ℕ → ℤ,\n    PowerSeries.mk (fun n => (a n : ℚ)) =\n      (PowerSeries.exp ℚ).subst (a397346Exponent a) →\n    ∀ n : ℕ, 2 ≤ n →\n      a n % 8 = if n % 4 = 2 then 4 else if n % 4 = 0 then 0 else 2\n",
+    "state": "preparing",
+    "target_digest": "092627bde3d9659a235d1051faa7f458655579b427886a8f6a5666071cfc1866"
+  },
+  "target_id": "proposition"
+}
